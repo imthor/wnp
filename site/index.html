@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word and Prayer</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <meta name="description" content="Daily Bible readings paired with a short reflection, a question to ponder, and a closing prayer. Offline-first for Android with no sign-in or ads, plus daily reminders and easy sharing.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Light palette — aligned with WorshipCast */
+      --bg-light: #f7f6f8;
+      --ink-light: #0f172a;
+      --muted-light: #475569;
+      --quiet-light: #71717a;
+      --panel-light: #f1f5f9;
+      --border-light: #e2e8f0;
+      --accent-light: #7f13ec;
+      --on-accent-light: #ffffff;
+      --feature-ring-light: #d8b4fe;
+      --feature-circle-light: #e9d5ff;
+      --feature-spark-light: #7f13ec;
+
+      /* Dark palette — aligned with WorshipCast */
+      --bg-dark: #09090b;
+      --ink-dark: #f1f5f9;
+      --muted-dark: #a1a1aa;
+      --quiet-dark: #94a3b8;
+      --panel-dark: #18181b;
+      --border-dark: #27272a;
+      --accent-dark: #7f13ec;
+      --on-accent-dark: #ffffff;
+      --feature-ring-dark: #4c1d95;
+      --feature-circle-dark: #6d28d9;
+      --feature-spark-dark: #c084fc;
+
+      /* Fallback defaults (light) */
+      --bg: var(--bg-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --quiet: var(--quiet-light);
+      --panel: var(--panel-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --on-accent: var(--on-accent-light);
+      --feature-ring: var(--feature-ring-light);
+      --feature-circle: var(--feature-circle-light);
+      --feature-spark: var(--feature-spark-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: var(--bg-dark);
+        --ink: var(--ink-dark);
+        --muted: var(--muted-dark);
+        --quiet: var(--quiet-dark);
+        --panel: var(--panel-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --on-accent: var(--on-accent-dark);
+        --feature-ring: var(--feature-ring-dark);
+        --feature-circle: var(--feature-circle-dark);
+        --feature-spark: var(--feature-spark-dark);
+      }
+    }
+
+    :root[data-theme="dark"],
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --bg: var(--bg-dark);
+      --ink: var(--ink-dark);
+      --muted: var(--muted-dark);
+      --quiet: var(--quiet-dark);
+      --panel: var(--panel-dark);
+      --border: var(--border-dark);
+      --accent: var(--accent-dark);
+      --on-accent: var(--on-accent-dark);
+      --feature-ring: var(--feature-ring-dark);
+      --feature-circle: var(--feature-circle-dark);
+      --feature-spark: var(--feature-spark-dark);
+    }
+
+    :root[data-theme="light"],
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+      --bg: var(--bg-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --quiet: var(--quiet-light);
+      --panel: var(--panel-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --on-accent: var(--on-accent-light);
+      --feature-ring: var(--feature-ring-light);
+      --feature-circle: var(--feature-circle-light);
+      --feature-spark: var(--feature-spark-light);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --quiet: light-dark(var(--quiet-light), var(--quiet-dark));
+        --panel: light-dark(var(--panel-light), var(--panel-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --on-accent: light-dark(var(--on-accent-light), var(--on-accent-dark));
+        --feature-ring: light-dark(var(--feature-ring-light), var(--feature-ring-dark));
+        --feature-circle: light-dark(var(--feature-circle-light), var(--feature-circle-dark));
+        --feature-spark: light-dark(var(--feature-spark-light), var(--feature-spark-dark));
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      accent-color: var(--accent);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      position: relative;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    /* Ambient app-matched geometric motifs (FeaturedDecoration) */
+    .decor-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .decor-corner {
+      position: absolute;
+      display: block;
+    }
+
+    .decor-br {
+      right: 0;
+      bottom: 0;
+      width: clamp(190px, 34vw, 370px);
+      height: auto;
+    }
+
+    .decor-tl {
+      left: 0;
+      top: 0;
+      width: clamp(140px, 24vw, 250px);
+      height: auto;
+    }
+
+    .decor-ring {
+      fill: var(--feature-ring);
+      opacity: 0.34;
+      transition: fill 180ms ease;
+    }
+
+    .decor-circle {
+      fill: var(--feature-circle);
+      opacity: 0.38;
+      transition: fill 180ms ease;
+    }
+
+    .decor-spark {
+      fill: none;
+      stroke: var(--feature-spark);
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.9;
+      transition: stroke 180ms ease;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: flex-end;
+      padding: clamp(1rem, 3vw, 1.75rem);
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      background-color: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .theme-switch button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 500 0.8125rem/1 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .theme-switch button:hover {
+      color: var(--ink);
+    }
+
+    .theme-switch button[aria-checked="true"] {
+      background-color: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+    }
+
+    .theme-switch button:focus-visible,
+    .download-btn:focus-visible,
+    footer a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem 1.5rem 2.5rem;
+    }
+
+    .app-logo {
+      width: 6.5rem;
+      height: 6.5rem;
+      margin-bottom: 1.25rem;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.18));
+    }
+
+    h1 {
+      margin: 0 0 1.125rem;
+      color: var(--ink);
+      font-size: clamp(2.4rem, 6vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      margin: 0 0 2.25rem;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+      font-weight: 400;
+      line-height: 1.6;
+      text-wrap: balance;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 3.25rem;
+      padding: 0.875rem 2.25rem;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: var(--on-accent);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.005em;
+      transition: transform 140ms ease, opacity 140ms ease, background-color 180ms ease, color 180ms ease;
+    }
+
+    .download-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .download-btn:active {
+      opacity: 0.85;
+      transform: translateY(0);
+    }
+
+    .version-note {
+      margin: 0.9rem 0 0;
+      color: var(--quiet);
+      font-size: 0.875rem;
+      font-weight: 400;
+      min-height: 1.25em;
+    }
+
+    footer {
+      padding: 1rem 1.5rem 1.25rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--quiet);
+    }
+
+    footer .heart {
+      color: #ef4444;
+    }
+
+    footer a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+
+    footer a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body, .theme-switch button, .download-btn, .decor-ring, .decor-circle, .decor-spark, footer a {
+        transition: none;
+      }
+      .download-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="decor-layer" aria-hidden="true">
+    <!-- Top-left gentle echo of the app's concentric rings & star -->
+    <svg class="decor-corner decor-tl" viewBox="0 0 160 150" fill="none">
+      <circle class="decor-ring" cx="18" cy="14" r="96" />
+      <circle class="decor-circle" cx="10" cy="8" r="64" />
+      <path class="decor-spark" d="M58 44c0.8 4 3.2 6.4 7.2 7.2-4 0.8-6.4 3.2-7.2 7.2-0.8-4-3.2-6.4-7.2-7.2 4-0.8 6.4-3.2 7.2-7.2Z" />
+      <circle cx="80" cy="30" r="2.4" fill="#F5C64E" opacity="0.85" />
+      <circle cx="34" cy="76" r="1.9" fill="#B590F4" opacity="0.85" />
+    </svg>
+
+    <!-- Bottom-right signature FeaturedDecoration motif from the app -->
+    <svg class="decor-corner decor-br" viewBox="0 0 150 135" fill="none">
+      <circle class="decor-ring" cx="108" cy="98" r="88" />
+      <circle class="decor-circle" cx="115" cy="103" r="65" />
+      <path class="decor-spark" d="M102 72c1.2 6 4.8 9.6 10.8 10.8-6 1.2-9.6 4.8-10.8 10.8-1.2-6-4.8-9.6-10.8-10.8 6-1.2 9.6-4.8 10.8-10.8Z" />
+      <circle cx="128" cy="61" r="3.2" fill="#F5C64E" />
+      <circle cx="78" cy="107" r="2.4" fill="#B590F4" />
+    </svg>
+  </div>
+
+  <header>
+    <div class="theme-switch" role="radiogroup" aria-label="Appearance">
+      <button type="button" role="radio" data-scheme="light" aria-checked="false">Light</button>
+      <button type="button" role="radio" data-scheme="system" aria-checked="true">System</button>
+      <button type="button" role="radio" data-scheme="dark" aria-checked="false">Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <img class="app-logo" src="./icon.png" alt="Word and Prayer app icon" width="104" height="104" fetchpriority="high">
+    <h1>Word and Prayer</h1>
+    <p class="subtitle">
+      Daily Bible readings paired with a short reflection, a question to ponder, and a closing prayer.
+      Works offline with no sign-in or ads, and includes optional daily reminders and easy passage sharing.
+      A calm, distraction-free space for a quiet moment with Scripture each day.
+    </p>
+    <a class="download-btn" id="download-link" href="__APK_URL__">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Download for Android</span>
+    </a>
+    <p class="version-note" id="version-note">__VERSION_LABEL__</p>
+  </main>
+
+  <footer>
+    Made with <span class="heart" aria-label="love">❤</span> by
+    <a href="https://github.com/imthor/" target="_blank" rel="noopener noreferrer">imthor</a>
+  </footer>
+
+  <script>
+    (function () {
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.theme-switch [role="radio"]'));
+      var systemMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function getStoredScheme() {
+        try {
+          var v = localStorage.getItem('color-scheme');
+          return (v === 'light' || v === 'dark') ? v : 'system';
+        } catch (e) {
+          return 'system';
+        }
+      }
+
+      function applyScheme(scheme, persist) {
+        var resolvedMeta = (scheme === 'light' || scheme === 'dark') ? scheme : 'light dark';
+        meta.content = resolvedMeta;
+
+        if (scheme === 'light' || scheme === 'dark') {
+          document.documentElement.dataset.theme = scheme;
+        } else {
+          delete document.documentElement.dataset.theme;
+        }
+
+        if (persist) {
+          try {
+            if (scheme === 'light' || scheme === 'dark') {
+              localStorage.setItem('color-scheme', scheme);
+            } else {
+              localStorage.removeItem('color-scheme');
+            }
+          } catch (e) {}
+        }
+
+        var systemLabel = systemMedia.matches ? 'System (currently dark)' : 'System (currently light)';
+        buttons.forEach(function (btn) {
+          var isSelected = btn.dataset.scheme === scheme;
+          btn.setAttribute('aria-checked', String(isSelected));
+          btn.tabIndex = isSelected ? 0 : -1;
+          if (btn.dataset.scheme === 'system') {
+            btn.setAttribute('aria-label', systemLabel);
+            btn.title = systemLabel;
+          }
+        });
+      }
+
+      buttons.forEach(function (btn, index) {
+        btn.addEventListener('click', function () {
+          applyScheme(btn.dataset.scheme, true);
+        });
+        btn.addEventListener('keydown', function (event) {
+          var nextIndex = null;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+            nextIndex = (index + 1) % buttons.length;
+          } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+            nextIndex = (index - 1 + buttons.length) % buttons.length;
+          }
+          if (nextIndex !== null) {
+            event.preventDefault();
+            var nextBtn = buttons[nextIndex];
+            applyScheme(nextBtn.dataset.scheme, true);
+            nextBtn.focus();
+          }
+        });
+      });
+
+      window.addEventListener('storage', function (event) {
+        if (event.key === 'color-scheme' || event.key === null) {
+          applyScheme(getStoredScheme(), false);
+        }
+      });
+
+      systemMedia.addEventListener('change', function () {
+        applyScheme(getStoredScheme(), false);
+      });
+
+      applyScheme(getStoredScheme(), false);
+
+      // Keep download link synced with the latest published app manifest
+      fetch('./v1/app.json', { cache: 'no-cache' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (app) {
+          if (!app || typeof app.apkUrl !== 'string') return;
+          var link = document.getElementById('download-link');
+          var note = document.getElementById('version-note');
+          if (link && app.apkUrl.indexOf('https://github.com/imthor/wnp/releases/download/') === 0) {
+            link.href = app.apkUrl;
+          }
+          if (note && app.version) {
+            var sizeMb = typeof app.sizeBytes === 'number'
+              ? ' · ' + (app.sizeBytes / (1024 * 1024)).toFixed(1) + ' MB'
+              : '';
+            note.textContent = 'v' + app.version + ' · Android APK' + sizeMb;
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

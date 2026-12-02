@@ -6,6 +6,7 @@ on:
     paths:
       - 'content/months/*.json'
       - 'content/app-release.json'
+      - 'site/**'
       - 'scripts/build-content-packs.mjs'
       - '.github/workflows/publish-content.yml'
   workflow_dispatch:

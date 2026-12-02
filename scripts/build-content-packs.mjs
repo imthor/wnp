@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export const SCHEMA_VERSION = 1;
@@ -190,9 +190,28 @@ export function buildContentPacks(
   writeFileSync(new URL('manifest.json', v1Dir), `${JSON.stringify(manifest, null, 2)}\n`);
 
   const appReleasePath = new URL('../content/app-release.json', import.meta.url);
+  let appRelease = null;
   if (existsSync(appReleasePath)) {
-    const appRelease = validateAppRelease(JSON.parse(readFileSync(appReleasePath, 'utf8')));
+    appRelease = validateAppRelease(JSON.parse(readFileSync(appReleasePath, 'utf8')));
     writeFileSync(new URL('app.json', v1Dir), `${JSON.stringify(appRelease, null, 2)}\n`);
+  }
+
+  const siteTemplatePath = new URL('../site/index.html', import.meta.url);
+  if (existsSync(siteTemplatePath)) {
+    const outRoot = outputDir.href.endsWith('/') ? outputDir : new URL(`${outputDir.href}/`);
+    const apkUrl = appRelease?.apkUrl ?? 'https://github.com/imthor/wnp/releases/latest';
+    const versionLabel = appRelease
+      ? `v${appRelease.version} · Android APK · ${(appRelease.sizeBytes / (1024 * 1024)).toFixed(1)} MB`
+      : 'Android APK';
+    const html = readFileSync(siteTemplatePath, 'utf8')
+      .replaceAll('__APK_URL__', apkUrl)
+      .replaceAll('__VERSION_LABEL__', versionLabel);
+    writeFileSync(new URL('index.html', outRoot), html);
+
+    const siteIconPath = new URL('../site/icon.png', import.meta.url);
+    if (existsSync(siteIconPath)) {
+      copyFileSync(siteIconPath, new URL('icon.png', outRoot));
+    }
   }
 
   return { monthCount: sortedMonths.length, dayCount: days.length, outDir: v1Dir };
