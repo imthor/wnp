@@ -247,6 +247,7 @@
 
     .theme-switch button:focus-visible,
     .download-btn:focus-visible,
+    .guide-link:focus-visible,
     footer a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
@@ -322,6 +323,22 @@
       font-size: 0.875rem;
       font-weight: 400;
       min-height: 1.25em;
+    }
+
+    .guide-link {
+      margin-top: 0.7rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-color: var(--border);
+      transition: color 150ms ease, text-decoration-color 150ms ease;
+    }
+
+    .guide-link:hover {
+      color: var(--ink);
+      text-decoration-color: currentColor;
     }
 
     footer {
@@ -401,6 +418,7 @@
       <span>Download for Android</span>
     </a>
     <p class="version-note" id="version-note">__VERSION_LABEL__</p>
+    <a class="guide-link" href="./guide/">Need help installing? View install guide</a>
   </main>
 
   <footer>

@@ -208,6 +208,16 @@ export function buildContentPacks(
       .replaceAll('__VERSION_LABEL__', versionLabel);
     writeFileSync(new URL('index.html', outRoot), html);
 
+    const guideTemplatePath = new URL('../site/guide/index.html', import.meta.url);
+    if (existsSync(guideTemplatePath)) {
+      const guideOutDir = new URL('guide/', outRoot);
+      mkdirSync(guideOutDir, { recursive: true });
+      const guideHtml = readFileSync(guideTemplatePath, 'utf8')
+        .replaceAll('__APK_URL__', apkUrl)
+        .replaceAll('__VERSION_LABEL__', versionLabel);
+      writeFileSync(new URL('index.html', guideOutDir), guideHtml);
+    }
+
     const siteIconPath = new URL('../site/icon.png', import.meta.url);
     if (existsSync(siteIconPath)) {
       copyFileSync(siteIconPath, new URL('icon.png', outRoot));
