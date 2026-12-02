@@ -1,14 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.3",
-  "versionCode": 7,
+  "version": "0.3.4",
+  "versionCode": 8,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-02T12:23:20Z",
-  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.3.3/word-and-prayer-v0.3.3.apk",
-  "sizeBytes": 76780393,
-  "sha256": "822eab605ec40b70bccc04ac8e74eca3449c0114d1eaed84910c9b53c18cfcc1",
+  "publishedAt": "2026-12-02T12:29:21Z",
+  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.3.4/word-and-prayer-v0.3.4.apk",
+  "sizeBytes": 76781973,
+  "sha256": "083666c6d9ccd80d41004ed4092ca198c8e6c322de8035f701d228b9ce577f45",
   "releaseNotes": [
-    "Updated the app icon",
-    "Added notification open tracking when launching the app from a daily reminder"
+    "Added a share button in the reader header to share reflections, readings, and prayers"
   ]
 }
