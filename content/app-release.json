@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.1",
-  "versionCode": 5,
+  "version": "0.3.2",
+  "versionCode": 6,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-02T10:48:54Z",
-  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.3.1/word-and-prayer-v0.3.1.apk",
-  "sizeBytes": 76471025,
-  "sha256": "c0ce6f4364a7f90b16f41d588413155df99b4fa70594657a700e7dcf2d2edfbf",
+  "publishedAt": "2026-12-02T11:38:19Z",
+  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.3.2/word-and-prayer-v0.3.2.apk",
+  "sizeBytes": 77096637,
+  "sha256": "a07586edd25c8f4b2e779d7eecf506fe7a54e3642918411c85b8b599aab5d315",
   "releaseNotes": [
-    "Daily reading reminder notifications now include today's reflection title and Gospel reading",
-    "Reminders automatically refresh as new days and devotional updates arrive"
+    "Added anonymous usage analytics to understand feature usage and active versions",
+    "Added a Send usage tracking toggle in Settings to opt out or back in anytime"
   ]
 }
