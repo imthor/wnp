@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+export const SCHEMA_VERSION = 1;
+const VALID_READING_KINDS = new Set(['gospel', 'psalm', 'first', 'second']);
+
+function validateDevotional(day, index) {
+  assert(day && typeof day === 'object' && !Array.isArray(day), `Entry #${index} must be an object.`);
+  assert(typeof day.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day.date), `Invalid date at #${index}: ${day.date}`);
+  assert(typeof day.title === 'string' && day.title.trim().length > 0, `Missing title for ${day.date}`);
+  assert(
+    typeof day.sourceUrl === 'string' && day.sourceUrl.startsWith('https://'),
+    `sourceUrl must start with https:// for ${day.date}`,
+  );
+  assert(
+    Array.isArray(day.reflection) &&
+      day.reflection.length > 0 &&
+      day.reflection.every((p) => typeof p === 'string' && p.trim().length > 0),
+    `Invalid reflection paragraphs for ${day.date}`,
+  );
+  assert(typeof day.question === 'string' && day.question.trim().length > 0, `Missing question for ${day.date}`);
+  assert(typeof day.prayer === 'string' && day.prayer.trim().length > 0, `Missing prayer for ${day.date}`);
+  assert(Array.isArray(day.readings), `readings must be an array for ${day.date}`);
+  for (const reading of day.readings) {
+    assert(
+      reading && typeof reading === 'object' && VALID_READING_KINDS.has(reading.kind),
+      `Invalid reading kind in ${day.date}: ${reading?.kind}`,
+    );
+    if (reading.verses !== undefined) {
+      assert(Array.isArray(reading.verses), `verses must be an array in ${day.date}`);
+      for (const verse of reading.verses) {
+        assert(
+          verse &&
+            typeof verse === 'object' &&
+            typeof verse.chapter === 'number' &&
+            typeof verse.verse === 'number' &&
+            typeof verse.body === 'string',
+          `Invalid verse object in ${day.date}`,
+        );
+      }
+    }
+  }
+}
+
+export function buildContentPacks(
+  inputPath = new URL('../content/devotionals.json', import.meta.url),
+  outputDir = new URL('../dist', import.meta.url),
+) {
+  const days = JSON.parse(readFileSync(inputPath, 'utf8'));
+  assert(Array.isArray(days) && days.length > 0, 'Expected a non-empty array of devotionals.');
+
+  const byMonth = new Map();
+  const seenDates = new Set();
+  for (let i = 0; i < days.length; i += 1) {
+    const day = days[i];
+    validateDevotional(day, i);
+    assert(!seenDates.has(day.date), `Duplicate devotional date: ${day.date}`);
+    seenDates.add(day.date);
+    const month = day.date.slice(0, 7);
+    if (!byMonth.has(month)) byMonth.set(month, []);
+    byMonth.get(month).push(day);
+  }
+
+  const v1Dir = new URL('v1/', outputDir.href.endsWith('/') ? outputDir : `${outputDir.href}/`);
+  const monthsDir = new URL('months/', v1Dir);
+  rmSync(v1Dir, { recursive: true, force: true });
+  mkdirSync(monthsDir, { recursive: true });
+
+  const sortedMonths = [...byMonth.keys()].sort();
+  const sortedDates = [...seenDates].sort();
+  const manifestMonths = {};
+
+  for (const month of sortedMonths) {
+    const monthDays = byMonth.get(month).sort((a, b) => a.date.localeCompare(b.date));
+    const canonicalDays = JSON.stringify(monthDays);
+    const revision = createHash('sha256').update(canonicalDays).digest('hex').slice(0, 12);
+    const pack = {
+      schemaVersion: SCHEMA_VERSION,
+      month,
+      revision,
+      days: monthDays,
+    };
+    const body = `${JSON.stringify(pack)}\n`;
+    const sha256 = createHash('sha256').update(body).digest('hex');
+    const relativePath = `months/${month}.json`;
+
+    writeFileSync(new URL(`${month}.json`, monthsDir), body);
+    manifestMonths[month] = {
+      path: relativePath,
+      revision,
+      sha256,
+      dayCount: monthDays.length,
+      firstDate: monthDays[0].date,
+      lastDate: monthDays[monthDays.length - 1].date,
+    };
+  }
+
+  const manifest = {
+    schemaVersion: SCHEMA_VERSION,
+    generatedAt: new Date().toISOString(),
+    firstDate: sortedDates[0],
+    lastDate: sortedDates[sortedDates.length - 1],
+    months: manifestMonths,
+  };
+
+  writeFileSync(new URL('manifest.json', v1Dir), `${JSON.stringify(manifest, null, 2)}\n`);
+  return { monthCount: sortedMonths.length, dayCount: days.length, outDir: v1Dir };
+}
+
+const isCli = process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pathname;
+if (isCli) {
+  const inputArg = process.argv[2] ? new URL(`file://${resolve(process.argv[2])}`) : undefined;
+  const outputArg = process.argv[3] ? new URL(`file://${resolve(process.argv[3])}/`) : undefined;
+  const result = buildContentPacks(inputArg, outputArg);
+  console.log(`Built ${result.monthCount} monthly content packs (${result.dayCount} days) in ${result.outDir.pathname}`);
+}
