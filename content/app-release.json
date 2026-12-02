@@ -1,17 +1,27 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.5",
-  "versionCode": 9,
+  "version": "0.4.0",
+  "versionCode": 10,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-02T12:37:00Z",
-  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.3.5/word-and-prayer-v0.3.5.apk",
-  "sizeBytes": 18622234,
-  "sha256": "570a18c09c872e730846f07d1500d4dd2a37cac3e18489b3bca9cb3aaaa2c4b6",
+  "publishedAt": "2026-12-02T15:26:00Z",
+  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.4.0/word-and-prayer-v0.4.0.apk",
+  "sizeBytes": 18632662,
+  "sha256": "0189c1aed9d2ac18623799f491b0493377435f38065ac2afc58a3a9208751cf7",
   "releaseNotes": [
-    "Reduced APK download size by ~76% (from 73 MB to 18 MB) while keeping full Android device compatibility",
-    "App updates now show the cumulative changelog across all pending versions"
+    "Added Reading language selector in Settings for English, Hindi (हिन्दी), and Malayalam (മലയാളം)",
+    "Downloads and caches devotional content on demand for the selected language only",
+    "Hindi and Malayalam Scripture readings use the official Indian Revised Version (IRV) translations"
   ],
   "changelog": [
+    {
+      "version": "0.4.0",
+      "versionCode": 10,
+      "notes": [
+        "Added Reading language selector in Settings for English, Hindi (हिन्दी), and Malayalam (മലയാളം)",
+        "Downloads and caches devotional content on demand for the selected language only",
+        "Hindi and Malayalam Scripture readings use the official Indian Revised Version (IRV) translations"
+      ]
+    },
     {
       "version": "0.3.5",
       "versionCode": 9,
