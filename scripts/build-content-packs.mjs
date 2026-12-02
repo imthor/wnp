@@ -218,9 +218,11 @@ export function buildContentPacks(
       writeFileSync(new URL('index.html', guideOutDir), guideHtml);
     }
 
-    const siteIconPath = new URL('../site/icon.png', import.meta.url);
-    if (existsSync(siteIconPath)) {
-      copyFileSync(siteIconPath, new URL('icon.png', outRoot));
+    for (const asset of ['icon.png', 'og.png']) {
+      const assetPath = new URL(`../site/${asset}`, import.meta.url);
+      if (existsSync(assetPath)) {
+        copyFileSync(assetPath, new URL(asset, outRoot));
+      }
     }
   }
 
