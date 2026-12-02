@@ -1,10 +1,44 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export const SCHEMA_VERSION = 1;
 const VALID_READING_KINDS = new Set(['gospel', 'psalm', 'first', 'second']);
+const ALLOWED_APK_URL_PREFIX = 'https://github.com/imthor/wnp/releases/download/';
+
+function validateAppRelease(release) {
+  assert(release && typeof release === 'object' && !Array.isArray(release), 'app-release.json must be an object.');
+  assert(release.schemaVersion === SCHEMA_VERSION, `app-release.json schemaVersion must be ${SCHEMA_VERSION}.`);
+  assert(typeof release.version === 'string' && release.version.trim().length > 0, 'Invalid app version.');
+  assert(Number.isInteger(release.versionCode) && release.versionCode > 0, 'Invalid app versionCode.');
+  assert(
+    Number.isInteger(release.minSupportedVersionCode) && release.minSupportedVersionCode > 0,
+    'Invalid minSupportedVersionCode.',
+  );
+  assert(typeof release.publishedAt === 'string' && !Number.isNaN(Date.parse(release.publishedAt)), 'Invalid publishedAt.');
+  assert(
+    typeof release.apkUrl === 'string' && release.apkUrl.startsWith(ALLOWED_APK_URL_PREFIX),
+    `apkUrl must start with ${ALLOWED_APK_URL_PREFIX}`,
+  );
+  assert(typeof release.sizeBytes === 'number' && Number.isFinite(release.sizeBytes) && release.sizeBytes > 0, 'Invalid sizeBytes.');
+  assert(typeof release.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(release.sha256), 'Invalid app APK sha256.');
+  assert(
+    Array.isArray(release.releaseNotes) && release.releaseNotes.every((n) => typeof n === 'string'),
+    'releaseNotes must be an array of strings.',
+  );
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    version: release.version.trim(),
+    versionCode: release.versionCode,
+    minSupportedVersionCode: release.minSupportedVersionCode,
+    publishedAt: release.publishedAt,
+    apkUrl: release.apkUrl,
+    sizeBytes: release.sizeBytes,
+    sha256: release.sha256.toLowerCase(),
+    releaseNotes: release.releaseNotes.map((n) => n.trim()).filter(Boolean),
+  };
+}
 
 function validateDevotional(day, index) {
   assert(day && typeof day === 'object' && !Array.isArray(day), `Entry #${index} must be an object.`);
@@ -106,6 +140,13 @@ export function buildContentPacks(
   };
 
   writeFileSync(new URL('manifest.json', v1Dir), `${JSON.stringify(manifest, null, 2)}\n`);
+
+  const appReleasePath = new URL('../content/app-release.json', import.meta.url);
+  if (existsSync(appReleasePath)) {
+    const appRelease = validateAppRelease(JSON.parse(readFileSync(appReleasePath, 'utf8')));
+    writeFileSync(new URL('app.json', v1Dir), `${JSON.stringify(appRelease, null, 2)}\n`);
+  }
+
   return { monthCount: sortedMonths.length, dayCount: days.length, outDir: v1Dir };
 }
 

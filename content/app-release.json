@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "version": "0.3.0",
+  "versionCode": 4,
+  "minSupportedVersionCode": 1,
+  "publishedAt": "2026-12-02T10:30:00Z",
+  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.3.0/word-and-prayer-v0.3.0.apk",
+  "sizeBytes": 76463033,
+  "sha256": "ea7b35468e515720b926ac4389480e4eb1e6a839540d415cdab39b72a58238ea",
+  "releaseNotes": [
+    "Added in-app update checker and direct GitHub Releases APK installer",
+    "Signed with a dedicated release signing key for seamless future updates"
+  ]
+}
