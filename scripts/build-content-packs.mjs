@@ -27,6 +27,24 @@ function validateAppRelease(release) {
     Array.isArray(release.releaseNotes) && release.releaseNotes.every((n) => typeof n === 'string'),
     'releaseNotes must be an array of strings.',
   );
+  let changelog;
+  if (release.changelog !== undefined) {
+    assert(Array.isArray(release.changelog), 'changelog must be an array.');
+    changelog = release.changelog.map((entry, idx) => {
+      assert(entry && typeof entry === 'object' && !Array.isArray(entry), `changelog[${idx}] must be an object.`);
+      assert(typeof entry.version === 'string' && entry.version.trim().length > 0, `Invalid changelog[${idx}].version.`);
+      assert(Number.isInteger(entry.versionCode) && entry.versionCode > 0, `Invalid changelog[${idx}].versionCode.`);
+      assert(
+        Array.isArray(entry.notes) && entry.notes.every((n) => typeof n === 'string'),
+        `Invalid changelog[${idx}].notes.`,
+      );
+      return {
+        version: entry.version.trim(),
+        versionCode: entry.versionCode,
+        notes: entry.notes.map((n) => n.trim()).filter(Boolean),
+      };
+    });
+  }
   return {
     schemaVersion: SCHEMA_VERSION,
     version: release.version.trim(),
@@ -37,6 +55,7 @@ function validateAppRelease(release) {
     sizeBytes: release.sizeBytes,
     sha256: release.sha256.toLowerCase(),
     releaseNotes: release.releaseNotes.map((n) => n.trim()).filter(Boolean),
+    ...(changelog ? { changelog } : {}),
   };
 }
 
