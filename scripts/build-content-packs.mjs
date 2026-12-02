@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export const SCHEMA_VERSION = 1;
@@ -78,12 +78,41 @@ function validateDevotional(day, index) {
   }
 }
 
-export function buildContentPacks(
-  inputPath = new URL('../content/devotionals.json', import.meta.url),
-  outputDir = new URL('../dist', import.meta.url),
-) {
+function loadDevotionals(inputPath) {
+  const stats = statSync(inputPath);
+  if (stats.isDirectory()) {
+    const dirUrl = inputPath.href.endsWith('/') ? inputPath : new URL(`${inputPath.href}/`);
+    const files = readdirSync(dirUrl)
+      .filter((name) => name.endsWith('.json'))
+      .sort();
+    assert(files.length > 0, `No monthly JSON files found in ${dirUrl.pathname}`);
+    const days = [];
+    for (const file of files) {
+      const monthMatch = /^(\d{4}-\d{2})\.json$/.exec(file);
+      assert(monthMatch, `Unexpected filename in content/months: ${file} (expected YYYY-MM.json)`);
+      const expectedMonth = monthMatch[1];
+      const monthDays = JSON.parse(readFileSync(new URL(file, dirUrl), 'utf8'));
+      assert(Array.isArray(monthDays) && monthDays.length > 0, `Expected non-empty array in ${file}`);
+      for (const day of monthDays) {
+        assert(
+          typeof day?.date === 'string' && day.date.startsWith(`${expectedMonth}-`),
+          `Entry ${day?.date} in ${file} does not match month ${expectedMonth}`,
+        );
+        days.push(day);
+      }
+    }
+    return days;
+  }
   const days = JSON.parse(readFileSync(inputPath, 'utf8'));
   assert(Array.isArray(days) && days.length > 0, 'Expected a non-empty array of devotionals.');
+  return days;
+}
+
+export function buildContentPacks(
+  inputPath = new URL('../content/months/', import.meta.url),
+  outputDir = new URL('../dist', import.meta.url),
+) {
+  const days = loadDevotionals(inputPath);
 
   const byMonth = new Map();
   const seenDates = new Set();

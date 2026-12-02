@@ -8,14 +8,14 @@ https://imthor.github.io/wnp/v1/manifest.json
 
 ## Structure
 
-- `content/devotionals.json` — source of truth for devotional entries.
+- `content/months/YYYY-MM.json` — monthly source-of-truth files for devotional entries.
 - `schema/v1.md` — v1 manifest and monthly pack JSON schema contract.
-- `scripts/build-content-packs.mjs` — validates `content/devotionals.json` and generates `dist/v1/manifest.json` and `dist/v1/months/YYYY-MM.json`.
+- `scripts/build-content-packs.mjs` — validates `content/months/*.json` and generates `dist/v1/manifest.json` and `dist/v1/months/YYYY-MM.json`.
 - `.github/workflows/publish-content.yml` — builds and deploys `dist/` to GitHub Pages on pushes to `main`.
 
 ## Updating content
 
-1. Edit `content/devotionals.json`.
+1. Edit or add a monthly file in `content/months/YYYY-MM.json`.
 2. Validate and build locally:
    ```sh
    npm run build

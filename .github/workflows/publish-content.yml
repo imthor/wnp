@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'content/devotionals.json'
+      - 'content/months/*.json'
       - 'content/app-release.json'
       - 'scripts/build-content-packs.mjs'
       - '.github/workflows/publish-content.yml'
