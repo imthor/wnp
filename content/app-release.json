@@ -1,18 +1,27 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.0",
-  "versionCode": 11,
+  "version": "0.5.1",
+  "versionCode": 12,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-07T17:39:00Z",
-  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.0/word-and-prayer-v0.5.0.apk",
-  "sizeBytes": 18652714,
-  "sha256": "e087c01c85cf9a9c0f3ddde52186d62c05ae109faaa08a69ec8824f878671ae2",
+  "publishedAt": "2026-12-07T17:56:30Z",
+  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.1/word-and-prayer-v0.5.1.apk",
+  "sizeBytes": 18655270,
+  "sha256": "02a3de70bfde15749a3e4b2b4e887715e6fb046edc5774a1a9571e486a3c2812",
   "releaseNotes": [
-    "Added a 4×3 Android home screen widget with today's reflection title, question, and Gospel reading",
-    "Added Read, Reflect, and Pray quick-action buttons on the widget to jump straight into each section",
-    "Automatic offline daily rollover at midnight and instant sync with your selected reading language"
+    "Improved the home screen widget to show the full reflection question without ellipses, with larger balanced typography",
+    "Added responsive widget resizing down to 4×2 for a more compact home screen footprint",
+    "Added left/right swipe navigation in the reader to move between Reflection, readings, and Prayer"
   ],
   "changelog": [
+    {
+      "version": "0.5.1",
+      "versionCode": 12,
+      "notes": [
+        "Improved the home screen widget to show the full reflection question without ellipses, with larger balanced typography",
+        "Added responsive widget resizing down to 4×2 for a more compact home screen footprint",
+        "Added left/right swipe navigation in the reader to move between Reflection, readings, and Prayer"
+      ]
+    },
     {
       "version": "0.5.0",
       "versionCode": 11,
