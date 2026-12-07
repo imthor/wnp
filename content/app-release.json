@@ -1,18 +1,27 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.0",
-  "versionCode": 10,
+  "version": "0.5.0",
+  "versionCode": 11,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-02T15:26:00Z",
-  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.4.0/word-and-prayer-v0.4.0.apk",
-  "sizeBytes": 18632662,
-  "sha256": "0189c1aed9d2ac18623799f491b0493377435f38065ac2afc58a3a9208751cf7",
+  "publishedAt": "2026-12-07T17:39:00Z",
+  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.0/word-and-prayer-v0.5.0.apk",
+  "sizeBytes": 18652714,
+  "sha256": "e087c01c85cf9a9c0f3ddde52186d62c05ae109faaa08a69ec8824f878671ae2",
   "releaseNotes": [
-    "Added Reading language selector in Settings for English, Hindi (हिन्दी), and Malayalam (മലയാളം)",
-    "Downloads and caches devotional content on demand for the selected language only",
-    "Hindi and Malayalam Scripture readings use the official Indian Revised Version (IRV) translations"
+    "Added a 4×3 Android home screen widget with today's reflection title, question, and Gospel reading",
+    "Added Read, Reflect, and Pray quick-action buttons on the widget to jump straight into each section",
+    "Automatic offline daily rollover at midnight and instant sync with your selected reading language"
   ],
   "changelog": [
+    {
+      "version": "0.5.0",
+      "versionCode": 11,
+      "notes": [
+        "Added a 4×3 Android home screen widget with today's reflection title, question, and Gospel reading",
+        "Added Read, Reflect, and Pray quick-action buttons on the widget to jump straight into each section",
+        "Automatic offline daily rollover at midnight and instant sync with your selected reading language"
+      ]
+    },
     {
       "version": "0.4.0",
       "versionCode": 10,
