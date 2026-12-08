@@ -1,18 +1,25 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.1",
-  "versionCode": 12,
+  "version": "0.5.2",
+  "versionCode": 13,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-07T17:56:30Z",
-  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.1/word-and-prayer-v0.5.1.apk",
-  "sizeBytes": 18655270,
-  "sha256": "02a3de70bfde15749a3e4b2b4e887715e6fb046edc5774a1a9571e486a3c2812",
+  "publishedAt": "2026-12-08T18:02:00Z",
+  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.2/word-and-prayer-v0.5.2.apk",
+  "sizeBytes": 18655846,
+  "sha256": "36b16d8f5da46ddcbdaf0efb88b59b129050ea851ad77d667d22e4a3a3f31079",
   "releaseNotes": [
-    "Improved the home screen widget to show the full reflection question without ellipses, with larger balanced typography",
-    "Added responsive widget resizing down to 4×2 for a more compact home screen footprint",
-    "Added left/right swipe navigation in the reader to move between Reflection, readings, and Prayer"
+    "Added an optional Today in the Church card below Prayer on Sundays, Solemnities, Feasts, and Memorials",
+    "Simplified future daily reflections into warm, plain, read-aloud Good News style across English, Hindi, and Malayalam"
   ],
   "changelog": [
+    {
+      "version": "0.5.2",
+      "versionCode": 13,
+      "notes": [
+        "Added an optional Today in the Church card below Prayer on Sundays, Solemnities, Feasts, and Memorials",
+        "Simplified future daily reflections into warm, plain, read-aloud Good News style across English, Hindi, and Malayalam"
+      ]
+    },
     {
       "version": "0.5.1",
       "versionCode": 12,
