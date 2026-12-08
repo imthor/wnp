@@ -80,6 +80,20 @@ function validateDevotional(day, index, label = '') {
   );
   assert(typeof day.question === 'string' && day.question.trim().length > 0, `${prefix}Missing question for ${day.date}`);
   assert(typeof day.prayer === 'string' && day.prayer.trim().length > 0, `${prefix}Missing prayer for ${day.date}`);
+  if (day.aboutToday !== undefined) {
+    assert(
+      Array.isArray(day.aboutToday) &&
+        day.aboutToday.length > 0 &&
+        day.aboutToday.every((p) => typeof p === 'string' && p.trim().length > 0),
+      `${prefix}Invalid aboutToday paragraphs for ${day.date}`,
+    );
+  }
+  if (day.aboutTodayPreview !== undefined) {
+    assert(
+      typeof day.aboutTodayPreview === 'string' && day.aboutTodayPreview.trim().length > 0,
+      `${prefix}Invalid aboutTodayPreview for ${day.date}`,
+    );
+  }
   assert(Array.isArray(day.readings), `${prefix}readings must be an array for ${day.date}`);
   for (const reading of day.readings) {
     assert(
