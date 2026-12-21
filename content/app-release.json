@@ -1,17 +1,27 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.2",
-  "versionCode": 13,
+  "version": "0.5.3",
+  "versionCode": 14,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-08T18:02:00Z",
-  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.2/word-and-prayer-v0.5.2.apk",
-  "sizeBytes": 18655846,
-  "sha256": "36b16d8f5da46ddcbdaf0efb88b59b129050ea851ad77d667d22e4a3a3f31079",
+  "publishedAt": "2026-12-21T20:54:00Z",
+  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.3/word-and-prayer-v0.5.3.apk",
+  "sizeBytes": 18656262,
+  "sha256": "6e997b9cf83e1c72cba5f78289b916a84aa1447c7d58792f7b3334fb81a8a261",
   "releaseNotes": [
-    "Added an optional Today in the Church card below Prayer on Sundays, Solemnities, Feasts, and Memorials",
-    "Simplified future daily reflections into warm, plain, read-aloud Good News style across English, Hindi, and Malayalam"
+    "Reordered daily readings and reader flow to follow liturgical order: Today in the Church (when present) → Reading I → Reading II (when present) → Psalm → Gospel → Reflection → Prayer",
+    "Added a dedicated Reflection card between Gospel and Prayer showing the day's reflection question",
+    "Simplified the top highlighted card while keeping it as a quick shortcut to today's Reflection"
   ],
   "changelog": [
+    {
+      "version": "0.5.3",
+      "versionCode": 14,
+      "notes": [
+        "Reordered daily readings and reader flow to follow liturgical order: Today in the Church (when present) → Reading I → Reading II (when present) → Psalm → Gospel → Reflection → Prayer",
+        "Added a dedicated Reflection card between Gospel and Prayer showing the day's reflection question",
+        "Simplified the top highlighted card while keeping it as a quick shortcut to today's Reflection"
+      ]
+    },
     {
       "version": "0.5.2",
       "versionCode": 13,
