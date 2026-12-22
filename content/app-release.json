@@ -1,18 +1,23 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.3",
-  "versionCode": 14,
+  "version": "0.5.4",
+  "versionCode": 15,
   "minSupportedVersionCode": 1,
-  "publishedAt": "2026-12-21T20:54:00Z",
-  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.3/word-and-prayer-v0.5.3.apk",
-  "sizeBytes": 18656262,
-  "sha256": "6e997b9cf83e1c72cba5f78289b916a84aa1447c7d58792f7b3334fb81a8a261",
+  "publishedAt": "2026-12-22T10:48:00Z",
+  "apkUrl": "https://github.com/imthor/wnp/releases/download/v0.5.4/word-and-prayer-v0.5.4.apk",
+  "sizeBytes": 18656250,
+  "sha256": "ed2a17e2e797e0c9efa3fe0714c830bd59051e907a68c17555b72081f44e8458",
   "releaseNotes": [
-    "Reordered daily readings and reader flow to follow liturgical order: Today in the Church (when present) → Reading I → Reading II (when present) → Psalm → Gospel → Reflection → Prayer",
-    "Added a dedicated Reflection card between Gospel and Prayer showing the day's reflection question",
-    "Simplified the top highlighted card while keeping it as a quick shortcut to today's Reflection"
+    "Fixed the liturgical reading order so Responsorial Psalm appears between Reading I and Reading II (Today in the Church → Reading I → Psalm → Reading II → Gospel → Reflection → Prayer)"
   ],
   "changelog": [
+    {
+      "version": "0.5.4",
+      "versionCode": 15,
+      "notes": [
+        "Fixed the liturgical reading order so Responsorial Psalm appears between Reading I and Reading II (Today in the Church → Reading I → Psalm → Reading II → Gospel → Reflection → Prayer)"
+      ]
+    },
     {
       "version": "0.5.3",
       "versionCode": 14,
